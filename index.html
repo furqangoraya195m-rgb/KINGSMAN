@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171717">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KINGSMAN">
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./style.css">
+<title>KINGSMAN MANAGEMENT SYSTEM</title>
+</head>
+<body>
+<header>
+  <h1>KINGSMAN</h1><div>MANAGEMENT SYSTEM</div>
+  <button id="changePinBtn" class="btn gold" style="display:none;margin:12px auto 0" onclick="showChangePin()">Change PIN</button>
+</header>
+<div id="pinGate">
+  <div id="pinCard">
+    <h2 id="pinTitle">KINGSMAN LOGIN</h2>
+    <p id="pinHint" class="muted" style="text-align:center">Enter your shared 6-digit PIN.</p>
+    <div id="pinOldWrap" style="display:none"><label>Current PIN</label><input id="pinOld" type="password" inputmode="numeric" maxlength="6"></div>
+    <div><label id="pinLabel">6-Digit PIN</label><input id="pinValue" type="password" inputmode="numeric" maxlength="6"></div>
+    <div id="pinNewWrap" style="display:none"><label>New 6-Digit PIN</label><input id="pinNew" type="password" inputmode="numeric" maxlength="6"></div>
+    <div id="pinMessage"></div>
+    <button id="pinSubmit" class="btn gold" style="width:100%" onclick="submitPin()">Login</button>
+    <button id="pinCancel" class="btn" style="width:100%;margin-top:8px;display:none" onclick="cancelChangePin()">Cancel</button>
+  </div>
+</div>
+<nav>
+  <button class="active" onclick="showTab('new',this)">New Order</button>
+  <button onclick="showTab('pending',this)">Pending Orders</button>
+  <button onclick="showTab('summary',this)">Summary</button>
+</nav>
+<main>
+<section id="new" class="panel active">
+  <h2 id="formHeading">New Order</h2>
+  <div class="form-column">
+    <input type="hidden" id="editingId">
+    <div class="field"><label>Search Existing Order / Customer</label><input id="searchBox" type="search" placeholder="Order ID, customer name or mobile" oninput="searchNow()"></div>
+    <div id="searchResults" class="muted"></div>
+    <div class="field"><label>Customer Name *</label><input id="customerName" autocomplete="name" required></div>
+    <div class="field"><label>Contact No</label><input id="customerPhone" inputmode="tel" autocomplete="tel"></div>
+    <div class="field"><label>Address</label><textarea id="customerAddress" rows="2"></textarea></div>
+    <div class="grid2">
+      <div class="field"><label>Date</label><input id="date" type="date"></div>
+      <div class="field"><label>Order Receiving Date</label><input id="orderReceivingDate" type="date"></div>
+      <div class="field"><label>Expected Delivery Date *</label><input id="deliveryDate" type="date"></div>
+    </div>
+    <h3>Measurements</h3>
+    <div class="measure-grid">
+      <div class="field"><label>Lambai</label><input id="lambai" inputmode="decimal"></div>
+      <div class="field"><label>Bazu</label><input id="bazu" inputmode="decimal"></div>
+      <div class="field"><label>Teera</label><input id="teera" inputmode="decimal"></div>
+      <div class="field"><label>Gala</label><input id="gala" inputmode="decimal"></div>
+      <div class="field"><label>Shirt</label><input id="shirt" inputmode="decimal"></div>
+      <div class="field"><label>Chati</label><input id="chati" inputmode="decimal"></div>
+      <div class="field"><label>Qamar</label><input id="qamar" inputmode="decimal"></div>
+      <div class="field"><label>Shalwar</label><input id="shalwar" inputmode="decimal"></div>
+      <div class="field"><label>Paincha</label><input id="paincha" inputmode="decimal"></div>
+    </div>
+    <div class="field"><label>Tafseel</label><textarea id="tafseel" rows="2"></textarea></div>
+    <div class="grid2">
+      <div class="field"><label>Front Jaib</label><select id="frontJaib"><option>No</option><option>Yes</option></select></div>
+      <div class="field"><label>Shalwar Jaib</label><select id="shalwarJaib"><option>No</option><option>Yes</option></select></div>
+      <div class="field"><label>Side Jaib (Quantity)</label><input id="sideJaib" type="number" min="0" step="1" value="0"></div>
+    </div>
+    <h3>Payment</h3>
+    <div class="grid2">
+      <div class="field"><label>Total Amount (Rs.)</label><input id="totalAmount" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label>Received (Rs.)</label><input id="receivedAmount" type="number" min="0" step="0.01" value="0"></div>
+    </div>
+    <div class="field"><label>Arrears (Automatic)</label><input id="arrears" type="number" readonly value="0"></div>
+    <div class="actions">
+      <button class="btn green" id="saveOrderBtn" onclick="saveOrder()">Save Order</button>
+      <button class="btn" onclick="resetForm()">Clear Form</button>
+    </div>
+    <div id="saveMessage"></div>
+  </div>
+</section>
+<section id="pending" class="panel">
+  <h2>Pending / Ready Orders</h2>
+  <div class="actions"><button class="btn gold" onclick="loadPending()">Refresh Orders</button></div>
+  <div id="pendingList" class="horizontal-list"></div>
+  <div id="pendingDetails"><p class="muted">Select an order to view details.</p></div>
+</section>
+<section id="summary" class="panel">
+  <h2>Business Summary</h2>
+  <div class="grid2">
+    <div class="field"><label>From Date</label><input id="fromDate" type="date"></div>
+    <div class="field"><label>To Date</label><input id="toDate" type="date"></div>
+  </div>
+  <div class="actions"><button class="btn gold" onclick="loadSummary()">Show Summary</button></div>
+  <h3>Search Arrears</h3>
+  <div class="field"><label>Customer Name or Contact No</label><input id="arrearsSearch" oninput="filterArrears()"></div>
+  <div id="summaryResult"></div>
+</section>
+</main>
+<script src="./database/db.js"></script>
+<script src="./app.js"></script>
+<script src="./js/login.js"></script>
+<script src="./js/service-worker-register.js"></script>
+</body></html>
